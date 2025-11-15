@@ -1,4 +1,5 @@
 # Node modules
+node_modules/
 /node_modules
 
 # Compilation output
@@ -18,3 +19,21 @@
 
 # Hardhat coverage reports
 /coverage
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
