@@ -166,7 +166,18 @@ export const useLottery = () => {
       setLoading(false);
     } catch (err: unknown) {
       setLoading(false);
-      setError(err instanceof Error ? err.message : "Failed to pick winner");
+      if (err instanceof Error) {
+        // Parse common contract errors
+        if (err.message.includes("Lottery still open")) {
+          setError("Cannot pick winner: Lottery is still open. Need more players to close it.");
+        } else if (err.message.includes("Not enough players")) {
+          setError("Cannot pick winner: Not enough players have joined.");
+        } else {
+          setError(err.message);
+        }
+      } else {
+        setError("Failed to pick winner");
+      }
     }
   };
 
